@@ -1,0 +1,27 @@
+.gallery {
+  display: flex;
+  gap: 10px;
+}
+
+.gallery-item {
+  width: 150px;
+  cursor: pointer;
+}
+
+.lightbox {
+  display: none; /* hidden initially */
+  position: fixed; /* fixed positioning */
+  top: 0;
+  left: 0; /* aligned top left */
+  width: 100vw;
+  height: 100vh; /* covers the viewport */
+  background: rgba(0,0,0,0.8); /* background color */
+  justify-content: center; 
+  align-items: center;
+  z-index: 1000;
+  flex-direction: column;
+}
+
+.lightbox.visible {
+  display: flex; /* show on click */
+}
