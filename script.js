@@ -1,22 +1,22 @@
-const galleryItems = document.querySelectorAll('.gallery-item');
 const lightbox = document.querySelector('.lightbox');
-const lightboxImage = document.getElementById('lightbox-image');
 const closeBtn = document.getElementById('close-btn');
+const lightboxImage = document.getElementById('lightbox-image');
+const galleryItems = document.querySelectorAll('.gallery-item');
 
 galleryItems.forEach(img => {
   img.addEventListener('click', () => {
     const fullSrc = img.src.replace('-thumbnail', '');
     lightboxImage.src = fullSrc;
-    lightbox.classList.add('visible');
+    lightbox.style.display = 'flex';
   });
 });
 
 closeBtn.addEventListener('click', () => {
-  lightbox.classList.remove('visible');
+  lightbox.style.display = 'none';
 });
 
-lightbox.addEventListener('click', e => {
+lightbox.addEventListener('click', (e) => {
   if (e.target === lightbox) {
-    lightbox.classList.remove('visible');
+    lightbox.style.display = 'none';
   }
 });
